@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UP FEST — Pegue & Monte. Escolha kits ou peças avulsas e solicite seu orçamento de decoração.">
+<title>UP FEST | Pegue &amp; Monte</title>
+<style>
+/* FOTOS: --foto-ratio define a proporção (4/3 paisagem, 1/1 quadrada, 1227/1600 vertical). --foto-pos ajusta o enquadramento. */
+:root{--bg:#f5f6f7;--surface:#ffffff;--surface2:#f2f3f4;--line:#e6e8ea;--text:#111214;--muted:#8a8f94;--accent:#111214;--accentDark:#000000;--hazel:#b19e85;--ok:#4d514e;--warn:#9a6a2f;--shadow:0 10px 30px #11121414;--foto-ratio:4/3;--foto-pos:center}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:linear-gradient(180deg,#fafbfc,#eef0f2);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;isolation:isolate}button,input,select,textarea{font:inherit}button{cursor:pointer}.container{width:min(1100px,92%);margin:auto}
+/* Efeito de fundo: brilhos suaves em deriva lenta + textura de pontinhos. */
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(38% 32% at 14% 12%,#ffffff 0,transparent 70%),radial-gradient(34% 30% at 86% 78%,#dfe4e9 0,transparent 72%);filter:blur(12px);animation:drift 22s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#1112140a 1px,transparent 1px);background-size:24px 24px;opacity:.75}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(2%,-2%,0) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+.header{position:sticky;top:0;z-index:10;background:#ffffffee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
+.brand,.footer-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}.brand-logo{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:#111214;color:#fff;display:grid;place-items:center;font-size:.82rem;font-weight:800;letter-spacing:.04em}.brand-copy strong{display:block;font-size:.92rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.2}.brand-copy small{display:block;font-size:.72rem;color:var(--muted);margin-top:2px}
+.navlinks{display:flex;gap:18px;align-items:center}.navlinks a{color:var(--muted);text-decoration:none;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.navlinks a:hover{color:var(--text)}.navlinks a.btn,.navlinks a.btn:hover{color:#fff}
+.btn{border:0;border-radius:999px;padding:11px 18px;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;letter-spacing:.03em;display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;transition:.2s}.btn:hover{background:var(--accentDark);transform:translateY(-1px)}.btn.secondary{background:#fff;color:var(--text);border:1px solid var(--line)}.btn.small{padding:8px 13px;font-size:.75rem}
+.hero{padding:26px 0 8px;background:transparent}.hero-grid{display:grid;grid-template-columns:1fr;gap:18px}.eyebrow{color:var(--muted);text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;font-weight:800}.hero h1{font:800 clamp(1.9rem,5vw,3.2rem)/1.08 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.03em;margin:8px 0}.hero h1 em{color:var(--text);font-style:normal}.hero p{font-size:.98rem;color:var(--muted);max-width:640px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.hero-notes{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.hero-art{display:none}
+.section{padding:30px 0}.section.soft{background:#ffffffa8}.section-head{text-align:left;max-width:640px;margin:0 0 18px}.section-head h2{font:800 clamp(1.4rem,3.4vw,2rem)/1.15 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:6px 0 8px}.section-head p{color:var(--muted);margin:0;font-size:.9rem}
+.notice{border:1px solid var(--line);background:#fff;border-radius:14px;padding:15px 17px;display:flex;gap:12px;align-items:flex-start;margin:18px 0}.notice strong{display:block}.notice p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.grid,.kit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.product-card,.kit-card,.panel{background:var(--surface);border:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.photo-slot{aspect-ratio:var(--foto-ratio);height:auto;position:relative;display:grid;place-items:center;background:#f2f3f4;overflow:hidden}.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--foto-pos)}.photo-placeholder{display:grid;gap:4px;place-items:center;color:#a8adb2;font-size:2.2rem}.photo-placeholder small{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#9aa0a5}
+.product-body,.kit-body{padding:14px;display:grid;gap:11px}.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.card-copy{min-width:0}.card-copy h3{margin:0;font-size:.9rem;font-weight:800;line-height:1.3;color:var(--text)}.variant{display:block;margin-top:3px;font-size:.74rem;color:var(--muted)}.price-badge{display:inline-flex;align-items:center;background:#111214;color:#fff;border-radius:999px;padding:7px 11px;font-size:.82rem;font-weight:800;white-space:nowrap}.product-body p,.kit-body p,.price small,.tag{display:none}.kit-body p.kit-desc{display:block}.card-actions{display:flex;align-items:center;gap:8px}
+.quantity{display:inline-flex;align-items:center;gap:7px}.quantity button{width:26px;height:26px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--text);font-weight:700;line-height:1}.quantity span{min-width:16px;text-align:center;font-size:.84rem;font-weight:700}
+.kit-card{display:flex;flex-direction:column}.kit-body{display:flex;flex-direction:column;flex:1}.kit-body .kit-actions{margin-top:auto;justify-content:space-between}.kit-body .kit-actions .btn{padding:7px 11px;font-size:.72rem}
+.builder{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:start}.builder-main{display:grid;gap:18px}.panel{padding:18px;border-radius:18px}.panel h3{margin:0 0 14px;font:800 1.1rem Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:.82rem;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fcfcfd;color:var(--text)}.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #11121422;border-color:var(--text)}.field textarea{min-height:95px;resize:vertical}.hint{font-size:.8rem;color:var(--muted)}
+.doceira-list{display:grid;gap:9px;margin-top:6px}.doceira-option{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;background:#fcfcfd}.doceira-option:has(input:checked){border-color:var(--text);background:var(--surface2);box-shadow:0 0 0 2px #11121412}.doceira-option input{width:16px;height:16px;flex:0 0 16px;padding:0;border:0;background:none;accent-color:var(--text);margin:2px 0 0}.field input[readonly]{background:var(--surface2);color:var(--text);font-weight:700;cursor:default}.doceira-option strong{display:block;font-size:.92rem}.doceira-option small{display:block;color:var(--muted);font-size:.8rem}
+.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode-option{display:block;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}.mode-option:has(input:checked){border-color:var(--text);background:var(--surface2);box-shadow:0 0 0 2px #11121412}.mode-option input{accent-color:var(--text)}.mode-option strong{display:block;margin:5px 0}.mode-option small{color:var(--muted)}
+.combinar{background:var(--surface2);border:1px dashed var(--hazel);border-radius:10px;padding:12px 14px;color:var(--text);font-weight:700;margin-top:14px}
+.summary{position:sticky;top:80px}.summary h3{font:800 1.1rem Inter,ui-sans-serif,system-ui,sans-serif;margin:0 0 14px;text-transform:uppercase}.cart-list{display:grid;gap:10px;margin-bottom:14px}.cart-row{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;border-bottom:1px solid var(--line);padding-bottom:9px;align-items:center}.cart-row small{display:block;color:var(--muted)}.cart-row button{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:50%;width:28px;height:28px;font-weight:800}.total-line{display:flex;justify-content:space-between;padding:6px 0;color:var(--muted)}.total-line.final{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font-size:1.05rem;color:var(--text);font-weight:800}.summary .btn{width:100%;margin-top:10px}.empty{color:var(--muted);font-size:.88rem;padding:10px 0}
+.calendar-note{background:#f2f3f4;border:1px solid var(--line);padding:12px;border-radius:10px;font-size:.86rem;color:var(--ok)}.calendar-note.warning{background:#fbf0dc;border-color:#e5cba1;color:var(--warn)}
+.step-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:18px;background:#fff;border-radius:18px;box-shadow:var(--shadow)}.step .number{width:34px;height:34px;border-radius:10px;background:#111214;color:#fff;display:grid;place-items:center;font-weight:800}.step h3{margin:12px 0 5px;font-size:1rem}.step p{margin:0;color:var(--muted);font-size:.9rem}
+.faq{max-width:800px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{font-weight:750;cursor:pointer}.faq details p{color:var(--muted)}
+.footer{background:#111214;color:#fff;padding:32px 0}.footer-grid{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer p,.disclaimer{color:#c9ccd0;font-size:.88rem}.footer a{color:#fff}.disclaimer{font-size:.8rem;max-width:620px}.footer-brand{color:#fff}.footer-brand .brand-logo{background:#fff;color:#111214}.footer-brand strong{display:block;font-size:.92rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.footer-brand small{display:block;font-size:.72rem;color:#c9ccd0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111214;color:#fff;padding:12px 18px;border-radius:999px;box-shadow:var(--shadow);z-index:30;display:none;max-width:90%;text-align:center;font-weight:700}.toast.show{display:block}.hidden{display:none!important}
+@media(max-width:850px){.navlinks{gap:10px}.navlinks a:not(.btn){display:none}.builder{grid-template-columns:1fr}.summary{position:static}.step-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.nav{padding:10px 0}.brand-copy strong{font-size:.82rem}.brand-copy small{font-size:.66rem;max-width:190px}.brand-logo{width:40px;height:40px;flex-basis:40px}.navlinks .btn{padding:8px 11px;font-size:.72rem}.section{padding:24px 0}.grid,.kit-grid,.step-row{grid-template-columns:repeat(2,1fr);gap:10px}.field-grid,.mode-options{grid-template-columns:1fr}.panel{padding:15px}.hero-notes{gap:8px}.navlinks a[href="#montar"]{display:none}.card-copy h3{font-size:.82rem}.variant{font-size:.68rem}.price-badge{font-size:.74rem;padding:6px 9px}.product-body,.kit-body{padding:11px}.quantity button{width:24px;height:24px}.container{width:94%}}
+</style>
+</head>
+<body>
+<header class="header"><div class="container nav">
+<a class="brand" href="#inicio"><span class="brand-logo">UP</span><span class="brand-copy"><strong>ITENS PARA ALUGUEL</strong><small>Pegue &amp; Monte · chame no direct para reservar sua data</small></span></a>
+<nav class="navlinks"><a href="#kits">Kits</a><a href="#catalogo">Peças</a><a href="#como-funciona">Como funciona</a><a href="#faq">Dúvidas</a><a class="btn small" href="#montar">Montar meu pedido</a></nav>
+</div></header>
+<main>
+<section class="hero" id="inicio"><div class="container hero-grid">
+<div><div class="eyebrow">Sua festa, do seu jeito</div><h1>Momentos especiais merecem uma <em>decoração marcante.</em></h1>
+<p>Escolha um dos nossos kits ou monte sua combinação com mesas teia, cilindros, painéis e arcos. Retire e monte por conta própria ou conte com a nossa equipe.</p>
+<div class="hero-actions"><a class="btn" href="#montar">Criar meu orçamento <span>→</span></a><a class="btn secondary" href="#kits">Ver kits</a></div>
+<div class="hero-notes"><span>♡ Kits prontos e peças avulsas</span><span>♡ Personalização com antecedência</span><span>♡ Orçamento pelo WhatsApp</span></div></div>
+<div class="hero-art" aria-label="Decoração UP FEST"><div class="hero-art-inner"><span>✨</span><strong>UP FEST</strong><small>PEGUE &amp; MONTE</small></div><img src="images/hero.jpg" data-srcs="images/hero.jpg,images/hero.jpeg,images/hero.png,images/hero.webp" alt="" onerror="nextPhoto(this)"></div>
+</div></section>
+<section class="section" id="beneficios"><div class="container"><div class="section-head"><div class="eyebrow">Tudo para sua comemoração</div><h2>Do seu jeito, no seu tempo</h2><p>Escolha só o que precisa ou facilite sua vida com um kit completo.</p></div>
+<div class="grid">
+<article class="step"><div class="number">01</div><h3>Monte sua combinação</h3><p>Escolha um dos 8 kits prontos ou adicione peças avulsas ao seu pedido.</p></article>
+<article class="step"><div class="number">02</div><h3>Personalize com antecedência</h3><p>Solicite tema e cores com pelo menos 20 dias antes do evento.</p></article>
+<article class="step"><div class="number">03</div><h3>Escolha como receber</h3><p>Retire e monte por conta própria ou contrate entrega e montagem da equipe.</p></article>
+</div></div></section>
+<section class="section soft" id="kits"><div class="container"><div class="section-head"><div class="eyebrow">Escolha seu kit</div><h2>Kits UP FEST</h2><p>Oito combinações prontas com preço promocional. Você pode adicionar um, vários ou nenhum kit — e remover quando quiser.</p></div><div class="kit-grid" id="kitGrid"></div><p class="hint" style="margin-top:14px">* Tema ilustrativo. Você pode escolher qualquer tema para personalizar o seu kit.</p></div></section>
+<section class="section" id="catalogo"><div class="container"><div class="section-head"><div class="eyebrow">Itens para aluguel</div><h2>Peças avulsas</h2><p>Adicione ou retire itens para criar uma combinação que combine com sua comemoração.</p></div>
+<div class="notice"><div>📅</div><div><strong>Confira a disponibilidade para sua data</strong><p>O pedido é uma solicitação de orçamento, não uma reserva confirmada. A equipe verificará a disponibilidade e retornará para confirmar.</p></div></div>
+<div class="grid" id="productGrid"></div></div></section>
+<section class="section soft" id="escolhas"><div class="container"><div class="section-head"><div class="eyebrow">Complete sua decoração</div><h2>Doceiras e capas</h2><p>Escolha as peças de apoio e as capas. Os valores entram no orçamento.</p></div>
+<div class="panel"><div class="field-grid">
+<div class="field"><label>Doceiras (R$ 2,00 cada)</label><div id="doceiraOptions" class="doceira-list"></div><span class="hint">Marque a opção e escolha a quantidade (1 ou 2) onde disponível.</span></div>
+<div class="field"><label>Capas (R$ 10,00 cada)</label><div id="capaOptions" class="doceira-list"></div><span class="hint">Escolha de 1 a 3 capas para cilindro. Demais capas: marque para incluir.</span></div>
+</div></div></div></section>
+
+<section class="section" id="montar"><div class="container"><div class="section-head"><div class="eyebrow">Seu evento começa aqui</div><h2>Monte seu orçamento</h2><p>Informe os detalhes da festa, escolha o atendimento e envie seu pedido.</p></div>
+<div class="builder"><div class="builder-main">
+<div class="panel"><h3>1. Data e personalização</h3><div class="field-grid">
+<div class="field"><label for="eventDate">Data da festa *</label><input type="date" id="eventDate" required></div>
+<div class="field"><label for="eventTime">Horário aproximado</label><input type="time" id="eventTime"></div>
+<div class="field full"><label for="theme">Qual tema você quer?</label><input id="theme" placeholder="Ex.: Barbie, Safari, Adulto elegante, Jardim... (qualquer tema)"><span class="hint">Você pode escolher <strong>qualquer tema</strong>. Para personalização, avise com pelo menos <strong>20 dias de antecedência</strong> para a equipe confirmar a disponibilidade.</span></div>
+<div class="field"><label for="colors">Cores preferidas</label><input id="colors" placeholder="Ex.: preto, branco e prata"></div>
+<div class="field"><label for="doceiraTheme">Observação sobre o tema/peças</label><input id="doceiraTheme" placeholder="Ex.: mesmo tema da decoração"></div>
+<div class="field full"><label for="details">Nome, idade e outros detalhes</label><textarea id="details" placeholder="Conte um pouco sobre sua festa..."></textarea></div>
+</div><div id="advanceStatus" class="calendar-note" style="margin-top:14px">Selecione a data do evento para verificar a regra de personalização.</div><p class="hint">A personalização depende de disponibilidade e confirmação da empresa. A contagem dos 20 dias é feita até a data do evento.</p></div>
+
+<div class="panel" style="margin-top:16px"><h3>2. Seus dados e modalidade</h3><div class="field-grid">
+<div class="field"><label for="name">Seu nome *</label><input id="name" placeholder="Seu nome"></div>
+<div class="field"><label for="whatsapp">Seu WhatsApp *</label><input id="whatsapp" placeholder="(88) 9 0000-0000"></div>
+<div class="field full"><label>Modalidade</label><div style="display:flex;gap:16px;flex-wrap:wrap">
+<label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="radio" name="mode" value="pickup" checked> Pegue &amp; Monte</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="radio" name="mode" value="setup"> Entrega e montagem</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="radio" name="mode" value="complete"> Decoração completa</label>
+</div></div>
+<div class="field full" id="pickupPointWrap"><label for="pickupPoint">Ponto de retirada</label><input id="pickupPoint" placeholder="Ponto de retirada"></div>
+<div class="field full hidden" id="addressWrap"><label for="address">Endereço do evento *</label><input id="address" placeholder="Rua, número, bairro, cidade"></div>
+<div class="field hidden" id="setupTimeWrap"><label for="setupTime">Horário da montagem</label><input id="setupTime" placeholder="Ex.: 14:00"></div>
+</div>
+<div id="combinarBox" class="notice hidden" style="margin-top:14px"><div>💬</div><div><strong>Valores a combinar</strong><p id="serviceNote">Entrega e montagem são combinadas com a equipe conforme endereço e horário.</p></div></div>
+</div>
+</div>
+
+<div class="builder-aside"><div class="panel summary"><h3>Resumo do pedido</h3>
+<div id="cartList" class="cart-list"></div>
+<div class="total-line"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+<div class="total-line"><span>Entrega</span><strong id="deliveryTotal">—</strong></div>
+<div class="total-line"><span>Montagem</span><strong id="setupTotal">—</strong></div>
+<div class="total-line final"><span>Total estimado</span><strong id="grandTotal">R$ 0,00</strong></div>
+<button class="btn primary" id="whatsappBtn" type="button">Enviar pedido no WhatsApp</button>
+<button class="btn" id="copyBtn" type="button">Copiar resumo</button>
+<p class="hint" style="margin-top:10px">O pedido depende da confirmação da disponibilidade pela equipe.</p>
+</div></div>
+</div></div></section>
+
+<section class="section" id="como-funciona"><div class="container"><div class="section-head"><div class="eyebrow">Simples assim</div><h2>Como funciona</h2></div><div class="step-row"><div class="step"><div class="number">1</div><h3>Escolha e solicite</h3><p>Monte seu kit, selecione a data, escolha as doceiras e informe os dados da festa.</p></div><div class="step"><div class="number">2</div><h3>Confirme com a equipe</h3><p>Verificamos disponibilidade, endereço e condições de retirada/devolução.</p></div><div class="step"><div class="number">3</div><h3>Finalize a reserva</h3><p>Com o orçamento aprovado, combinamos sinal, pagamento e os próximos passos.</p></div></div><div class="notice" style="margin-top:22px"><div>🔒</div><div><strong>Reserva segura e transparente</strong><p>O sinal, a política de cancelamento, o prazo de devolução e eventuais cauções devem estar definidos no contrato. O pedido pelo site não bloqueia o estoque; a confirmação da equipe define a reserva.</p></div></div></div></section>
+<section class="section soft" id="faq"><div class="container"><div class="section-head"><div class="eyebrow">Dúvidas frequentes</div><h2>Antes de reservar</h2></div><div class="faq">
+<details><summary>Quais temas estão disponíveis?</summary><p>Você pode escolher <strong>qualquer tema</strong>. Para personalização, avise com pelo menos <strong>20 dias de antecedência</strong> para a equipe confirmar a disponibilidade.</p></details>
+<details><summary>O pedido já garante a reserva?</summary><p>Não. O formulário gera uma solicitação de orçamento. A data e os itens só devem ser considerados reservados depois da confirmação da equipe.</p></details>
+<details><summary>Como funciona o Pegue &amp; Monte?</summary><p>Você combina o local e o horário para retirar as peças, recebe orientações de montagem e devolve os itens no prazo combinado. O nome do ponto de retirada pode ser informado no formulário.</p></details>
+<details><summary>Posso contratar montagem?</summary><p>Sim. Selecione “Entrega e montagem”, informe o endereço e combine os horários. Os valores são combinados diretamente com a equipe.</p></details>
+<details><summary>Como funciona o sinal e o cancelamento?</summary><p>As condições de pagamento, sinal, cancelamento, danos e devolução devem ser informadas pela equipe antes da confirmação. Este site não processa pagamentos.</p></details>
+</div></div></section>
+</main>
+<footer class="footer"><div class="container footer-grid"><div><a class="footer-brand" href="#inicio"><span class="brand-logo">UP</span><span><strong>UP FEST</strong><small>Pegue &amp; Monte</small></span></a><p>Pequenos detalhes, grandes lembranças.</p></div><div><strong>Atendimento</strong><a href="#montar">Solicitar orçamento</a></div><p class="disclaimer">Confirme valores, regras de aluguel e dados de contato antes de usar este modelo.</p></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* CONFIGURAÇÃO PADRÃO: usada quando o site é aberto direto pelo arquivo.
+   Com o backend rodando, estes dados vêm de data/catalog.json e podem ser editados em /admin. */
+let BUSINESS_WHATSAPP = "558882141935";
+let PICKUP_POINT = "São Felipe, Trici - Casa da Eliakeli";
+
+/* FOTOS: o site procura .jpg, .jpeg, .png e .webp nas pastas images/kits e images/pecas.
+   Para ajustar uma foto específica, use: "kit-1":"center 30%" */
+const PHOTO_EXTS=[".jpg",".jpeg",".png",".webp"];
+const PHOTO_POSITIONS={};
+function nextPhoto(img){const list=(img.dataset.srcs||"").split(",");const i=list.indexOf(img.getAttribute("src"));if(i>-1&&i+1<list.length){img.src=list[i+1];return}img.style.display="none"}
+function photo(kind,product){
+ const id=product.id,emoji=product.emoji;
+ const pos=PHOTO_POSITIONS[id]||"var(--foto-pos)";
+ const placeholder=`<span class="photo-placeholder" aria-hidden="true">${escapeHTML(emoji||"📷")}<small>Foto em breve</small></span>`;
+ if(product.photo){
+  const v=product.photoVersion?`?v=${encodeURIComponent(product.photoVersion)}`:"";
+  return `<div class="photo-slot">${placeholder}<img src="${escapeHTML(product.photo)}${v}" style="object-position:${pos}" alt="" loading="lazy" onerror="this.style.display='none'"></div>`;
+ }
+ const base=(kind==="kit"?"images/kits/":"images/pecas/")+encodeURIComponent(id);
+ const srcs=PHOTO_EXTS.map(ext=>base+ext).join(",");
+ return `<div class="photo-slot">${placeholder}<img src="${base}.jpg" data-srcs="${srcs}" style="object-position:${pos}" alt="" loading="lazy" onerror="nextPhoto(this)"></div>`;
+}
+
+/* Catálogo base (usado sem backend). Com o servidor, os dados vêm de /api/catalog. */
+const DEFAULT_PRODUCTS=[
+ {"id": "cortina-luz", "name": "Cortina de luz branco frio (3x3m)", "category": "Peças avulsas", "description": "Cortina de luz para fundo da decoração.", "price": 12, "stock": 1, "emoji": "💡", "tag": "Peça avulsa", "photo": "images/pecas/cortina-luz.jpg", "photoVersion": 1796758940909},
+ {"id": "tecido-voil", "name": "1 tecidos voil/voal branco (1x3m)", "category": "Peças avulsas", "description": "Conjunto com 2 tecidos voil/voal brancos.", "price": 9, "stock": 2, "emoji": "🤍", "tag": "Peça avulsa", "photo": "images/pecas/tecido-voil.jpg", "photoVersion": 1797200229360},
+ {"id": "mesa-teia-comprida", "name": "Mesa teia comprida", "category": "Peças avulsas", "description": "Mesa teia comprida para a mesa principal.", "price": 30, "stock": 1, "emoji": "🪑", "tag": "Peça avulsa", "photo": "images/pecas/mesa-teia-comprida.jpg", "photoVersion": 1796846597857},
+ {"id": "mesa-teia-g", "name": "Mesa teia G", "category": "Peças avulsas", "description": "Mesa teia grande.", "price": 25, "stock": 1, "emoji": "🪑", "tag": "Peça avulsa", "photo": "images/pecas/mesa-teia-g.jpg", "photoVersion": 1796846604658},
+ {"id": "mesa-teia-m", "name": "Mesa teia M", "category": "Peças avulsas", "description": "Mesa teia média.", "price": 25, "stock": 1, "emoji": "🪑", "tag": "Peça avulsa", "photo": "images/pecas/mesa-teia-m.jpg", "photoVersion": 1796846609456},
+ {"id": "mesa-teia-p", "name": "Mesa teia P", "category": "Peças avulsas", "description": "Mesa teia pequena.", "price": 20, "stock": 1, "emoji": "🪑", "tag": "Peça avulsa", "photo": "images/pecas/mesa-teia-p.jpg", "photoVersion": 1796846614085},
+ {"id": "conjunto-mesas-teia", "name": "Kit 4 mesas teia dourado", "category": "Peças avulsas", "description": "1 mesa comprida + 1 G + 1 M + 1 P.", "price": 90, "stock": 1, "emoji": "🪑", "tag": "Conjunto", "photo": "images/pecas/conjunto-mesas-teia.jpg", "photoVersion": 1796846621931},
+ {"id": "arco-retangular", "name": "Arco retangular 2x1", "category": "Peças avulsas", "description": "Arco retangular para fundo da decoração.", "price": 20, "stock": 1, "emoji": "◯", "tag": "Peça avulsa", "photo": "images/pecas/arco-retangular.jpg", "photoVersion": 1796779682537},
+ {"id": "arco-romano", "name": "Arco romano 2x1", "category": "Peças avulsas", "description": "Arco romano para fundo da decoração.", "price": 25, "stock": 1, "emoji": "◯", "tag": "Peça avulsa", "photo": "images/pecas/arco-romano.jpg", "photoVersion": 1796779764127},
+ {"id": "painel-redondo", "name": "Painel redondo 1,50 x 1,50", "category": "Peças avulsas", "description": "Painel redondo para composição.", "price": 25, "stock": 1, "emoji": "◯", "tag": "Peça avulsa", "photo": "images/pecas/painel-redondo.jpg", "photoVersion": 1796779956380},
+ {"id": "cilindro-g", "name": "Cilindro G MDF", "category": "Peças avulsas", "description": "Cilindro grande em MDF.", "price": 30, "stock": 1, "emoji": "▰", "tag": "Peça avulsa", "photo": "images/pecas/cilindro-g.jpg", "photoVersion": 1796780173487},
+ {"id": "cilindro-m", "name": "Cilindro M MDF", "category": "Peças avulsas", "description": "Cilindro médio em MDF.", "price": 25, "stock": 1, "emoji": "▰", "tag": "Peça avulsa", "photo": "images/pecas/cilindro-m.jpg", "photoVersion": 1796780178506},
+ {"id": "cilindro-p", "name": "Cilindro P MDF", "category": "Peças avulsas", "description": "Cilindro pequeno em MDF.", "price": 20, "stock": 1, "emoji": "▰", "tag": "Peça avulsa", "photo": "images/pecas/cilindro-p.jpg", "photoVersion": 1796780183318},
+ {"id": "trio-cilindros-mdf", "name": "Trio de cilindros MDF (G, M e P)", "category": "Peças avulsas", "description": "Conjunto com os 3 cilindros em MDF.", "price": 70, "stock": 1, "emoji": "▰", "tag": "Conjunto", "photo": "images/pecas/trio-cilindros-mdf.jpg", "photoVersion": 1796780095149},
+ {"id": "capa-cilindro", "name": "mesa doceira", "category": "Pe?as avulsas", "description": "", "price": 10, "stock": 2, "emoji": "🎀", "tag": "mesa doceira", "photo": "images/pecas/capa-cilindro.jpg", "photoVersion": 1797038968086, "image": ""},
+ {"id": "tapete", "name": "Tapete felpudo marrom mesclado", "category": "Peças avulsas", "description": "Tapete felpudo marrom mesclado.", "price": 15, "stock": 1, "emoji": "🟤", "tag": "Peça avulsa", "photo": "images/pecas/tapete.jpg", "photoVersion": 1796830420833},
+ {"id": "pisca-led-verde", "name": "Pisca-pisca LED verde", "category": "Peças avulsas", "description": "Fio de LED verde para a decoração.", "price": 3, "stock": 1, "emoji": "💚", "tag": "Peça avulsa", "photo": "images/pecas/pisca-led-verde.jpg", "photoVersion": 1796830231674},
+ {"id": "pisca-led-branco", "name": "Pisca-pisca LED branco", "category": "Peças avulsas", "description": "Fio de LED branco para a decoração.", "price": 3, "stock": 1, "emoji": "🤍", "tag": "Peça avulsa", "photo": "images/pecas/pisca-led-branco.jpg", "photoVersion": 1796830290949},
+ {"id": "kit-1", "name": "KIT 1 Elegance", "category": "Kits", "description": "Arco retangular + capa\nMesa teia G, M e P\n3 (boleira, mini boleira, vaso ou bandeja)\nTapete \nObs: não incluso balões ", "price": 105, "stock": 1, "emoji": "🌷", "tag": "Kit promocional", "photo": "images/kits/kit-1.jpg", "photoVersion": 1796847093769},
+ {"id": "kit-2", "name": "KIT 2 Premium Fest", "category": "Kits", "description": "Arco romano + capa\nPainel redondo + capa \nTrio de cilindros + capas\n3 (boleira, mini boleira, vaso ou bandeja)\nTapete", "price": 170, "stock": 1, "emoji": "🎀", "tag": "Kit promocional", "photo": "images/kits/kit-2.jpg", "photoVersion": 1796847167063},
+ {"id": "kit-3", "name": "KIT 3 Glow Fest", "category": "Kits", "description": "Painel redondo + capa \nTrio de cilindros + capas\n3 (boleira, mini boleira, vaso ou bandeja)", "price": 125, "stock": 1, "emoji": "✨", "tag": "Kit promocional", "photo": "images/kits/kit-3.jpg", "photoVersion": 1796847259767},
+ {"id": "kit-4", "name": "KIT 4 Mood Fest", "category": "Kits", "description": "Painel redondo + capa\nMesa teia Comprida, G, M e P\n4 (boleira, mini boleira, vaso ou bandeja)\nTapete ", "price": 130, "stock": 1, "emoji": "🌙", "tag": "Kit promocional", "photo": "images/kits/kit-4.jpg", "photoVersion": 1796847374623},
+ {"id": "kit-5", "name": "KIT 5 Start Fest", "category": "Kits", "description": "Arco romano + capa\nMesa teia G, M e P\n3 (boleira, mini boleira, vaso ou bandeja)\nTapete \nObs: não incluso balões ", "price": 110, "stock": 1, "emoji": "🎉", "tag": "Kit promocional", "photo": "images/kits/kit-5.jpg", "photoVersion": 1796847468384},
+ {"id": "kit-6", "name": "KIT 6 Glamour", "category": "Kits", "description": "Arco romano + capa\nTrio de cilindros + capas\n3 (boleira, mini boleira, vaso ou bandeja)\nObs: não incluso balões", "price": 125, "stock": 1, "emoji": "💎", "tag": "Kit promocional", "photo": "images/kits/kit-6.jpg", "photoVersion": 1796847531026},
+ {"id": "kit-7", "name": "KIT 7 Imperial", "category": "Kits", "description": "Arco romano + capa\nMesa teia G, M e P\nCilindro G + capa\n4 (boleira, mini boleira, vaso ou bandeja)\nTapete", "price": 150, "stock": 1, "emoji": "👑", "tag": "Arco romano + capa Mesa teia G, M e P Cilindro G + capa 4 (boleira, mini boleira, vaso ou bandeja) Tapete", "photo": "images/kits/kit-7.jpg", "photoVersion": 1796847571523},
+ {"id": "kit-8", "name": "KIT 8 Encanto", "category": "Kits", "description": "2 Tecido voil voal branco \nCortina de luz branco \nMesa teia Comprida, G, M e P\n4 (boleira, mini boleira, vaso ou bandeja)\nTapete \nObs: não incluso balões", "price": 125, "stock": 1, "emoji": "🌟", "tag": "Kit promocional", "photo": "images/kits/kit-8.jpg", "photoVersion": 1796847601858},
+ {"id": "mesas-decorativas", "name": "buchinho", "category": "Peças avulsas", "description": "", "price": 4, "stock": 2, "emoji": "🪑", "tag": "buchinho 13 cm", "photo": "images/pecas/mesas-decorativas.jpg", "photoVersion": 1797039355591}
+];
+let products=DEFAULT_PRODUCTS.map(p=>({...p,price:Number(p.price)||0,stock:Number(p.stock)||1}));
+let kits=products.filter(p=>p.category==="Kits");
+let avulsas=products.filter(p=>p.category!=="Kits" && p.tag!=="Capa");
+const DEFAULT_DOCEIRAS=[
+ {"id": "boleira-slim", "label": "Boleira Slim", "detail": "Comprimento: 26 cm · Altura: 6 cm", "price": 2, "max": 2, "qtyOptions": [1, 2]},
+ {"id": "vasos-popi", "label": "Vasos Popi Pequenos", "detail": "Comprimento: 12 cm · Altura: 19 cm", "price": 2, "max": 2, "qtyOptions": [1, 2]},
+ {"id": "mini-boleiras-slim", "label": "Mini Boleiras Slim", "detail": "Comprimento: 18 cm · Altura: 6 cm", "price": 2, "max": 2, "qtyOptions": [1, 2]},
+ {"id": "bandejas-perola", "label": "Bandejas Pérola", "detail": "Comprimento: 20 cm · Largura: 13 cm · Altura: 2 cm", "price": 2, "max": 2, "qtyOptions": [1, 2]}
+];
+let doceiraQty={};
+let DOCEIRAS=DEFAULT_DOCEIRAS;
+const DEFAULT_SETTINGS={businessWhatsApp:BUSINESS_WHATSAPP,pickupPoint:PICKUP_POINT};
+
+const money=n=>new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(Number(n)||0);
+const $=id=>document.getElementById(id);
+function escapeHTML(s){return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
+function getProduct(id){return products.find(p=>p.id===id)}
+let cart={};
+
+function renderProducts(){
+ $("productGrid").innerHTML=avulsas.map(p=>`<article class="product-card">${photo("peca",p)}<div class="product-body"><div class="card-top"><div class="card-copy"><h3>${escapeHTML(p.name)}</h3><span class="variant">${escapeHTML(p.tag==="Brinde"?"Brinde · cortesia":p.tag||"Peça avulsa")}</span></div><span class="price-badge">${money(p.price)}</span></div><div class="card-actions"><div class="quantity"><button aria-label="Diminuir ${escapeHTML(p.name)}" onclick="changeQty('${p.id}',-1)">-</button><span id="qty-${p.id}">${cart[p.id]||0}</span><button aria-label="Adicionar ${escapeHTML(p.name)}" onclick="changeQty('${p.id}',1)">+</button></div></div></div></article>`).join("");
+}
+function renderKits(){
+ $("kitGrid").innerHTML=kits.map(k=>`<article class="kit-card">${photo("kit",k)}<div class="kit-body"><div class="card-top"><div class="card-copy"><h3>${escapeHTML(k.name)}</h3><span class="variant">Kit promocional</span></div><span class="price-badge">${money(k.price)}</span></div>${k.description?`<p class="kit-desc" style="margin:8px 0 0;color:var(--muted);font-size:.82rem;line-height:1.45;white-space:pre-line">${escapeHTML(k.description)}</p>`:""}<div class="card-actions kit-actions"><div class="quantity"><button aria-label="Diminuir ${escapeHTML(k.name)}" onclick="changeQty('${k.id}',-1)">-</button><span id="qty-${k.id}">${cart[k.id]||0}</span><button aria-label="Adicionar ${escapeHTML(k.name)}" onclick="changeQty('${k.id}',1)">+</button></div><button class="btn small" onclick="changeQty('${k.id}',1)">Adicionar</button></div></div></article>`).join("");
+}
+function doceiraUnitPrice(d){return Number(d.price)||2}
+function renderDoceiras(){
+ $("doceiraOptions").innerHTML=DOCEIRAS.map(d=>{
+  const checked=!!doceiraQty[d.id];
+  const qty=doceiraQty[d.id]||(d.fixedQty|| (d.qtyOptions?d.qtyOptions[0]:1));
+  const showQty = !!d.qtyOptions;
+  const qtySel = showQty
+    ? `<select data-doceira-qty="${d.id}" style="margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;font-size:.8rem">${(d.qtyOptions||[1,2]).map(n=>`<option value="${n}" ${Number(qty)===n?'selected':''}>${n} unidade${n>1?'s':''}</option>`).join('')}</select>`
+    : `<small style="margin-top:6px;display:block">Quantidade: 1</small>`;
+  return `<label class="doceira-option"><input type="checkbox" value="${d.id}" data-doceira-check="${d.id}" ${checked?'checked':''}><span><strong>${escapeHTML(d.label)}</strong><small>${escapeHTML(d.detail)}</small><small>${money(doceiraUnitPrice(d))} cada</small>${qtySel}</span></label>`;
+ }).join('');
+}
+function syncDoceiraUI(){
+ document.querySelectorAll('[data-doceira-check]').forEach(el=>{el.checked=!!doceiraQty[el.value]});
+ document.querySelectorAll('[data-doceira-qty]').forEach(sel=>{const id=sel.dataset.doceiraQty; if(doceiraQty[id]) sel.value=String(doceiraQty[id]);});
+}
+function selectedDoceiraRows(){
+ return DOCEIRAS.filter(d=>doceiraQty[d.id]).map(d=>{const qty=Number(doceiraQty[d.id])||1; const unit=doceiraUnitPrice(d); return {id:d.id,name:d.label,qty,unit,total:qty*unit,detail:d.detail};});
+}
+function doceiraTotal(){return selectedDoceiraRows().reduce((s,r)=>s+r.total,0)}
+const CAPA_OPTIONS=[
+ {id:"capa-cilindro",name:"Capa para cilindro (cada)",price:10,max:3},
+ {id:"capa-arco-romano",name:"Capa para arco romano",price:10,max:1},
+ {id:"capa-painel-redondo",name:"Capa para painel redondo",price:10,max:1},
+ {id:"capa-arco-retangular",name:"Capa para arco retangular",price:10,max:1}
+];
+let capaQty={};
+function capaItems(){return CAPA_OPTIONS.slice();}
+function renderCapas(){
+ const items=capaItems();
+ $("capaOptions").innerHTML=items.map(p=>{
+  const checked=!!capaQty[p.id];
+  const qty=Number(capaQty[p.id])||1;
+  const qtySel=(p.id==="capa-cilindro")
+    ? `<select data-capa-qty="${p.id}" style="margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;font-size:.8rem">${[1,2,3].map(n=>`<option value="${n}" ${qty===n?'selected':''}>${n} capa${n>1?'s':''}</option>`).join('')}</select>`
+    : ``;
+  return `<label class="doceira-option"><input type="checkbox" value="${p.id}" data-capa-check="${p.id}"${checked?' checked':''}><span><strong>${escapeHTML(p.name)}</strong><small>${money(p.price)} cada</small>${qtySel}</span></label>`;
+ }).join('');
+}
+function syncCapaChecks(){
+ document.querySelectorAll('[data-capa-check]').forEach(el=>{el.checked=!!capaQty[el.value]});
+ document.querySelectorAll('[data-capa-qty]').forEach(sel=>{const id=sel.dataset.capaQty; if(capaQty[id]) sel.value=String(capaQty[id]);});
+}
+function selectedCapaRows(){return CAPA_OPTIONS.filter(c=>capaQty[c.id]).map(c=>{const qty=Number(capaQty[c.id])||1; return {id:c.id,name:c.name,qty,unit:c.price,total:qty*c.price};});}
+function capaTotal(){return selectedCapaRows().reduce((s,r)=>s+r.total,0)}
+function changeQty(id,delta){const p=getProduct(id);if(!p)return;const next=(cart[id]||0)+delta;if(next<0)return;if(next>p.stock){toast("Disponível apenas 1 unidade deste item.");return}if(next===0)delete cart[id];else cart[id]=next;const q=$("qty-"+id);if(q)q.textContent=cart[id]||0;syncCapaChecks();renderCart()}
+function removeItem(id){delete cart[id];const q=$("qty-"+id);if(q)q.textContent=0;syncCapaChecks();renderCart();toast("Item removido do pedido.")}
+function currentMode(){return document.querySelector('input[name="mode"]:checked').value}
+function renderCart(){
+ const rows=Object.entries(cart).filter(([id,q])=>q>0&&getProduct(id));
+ const doceRows=selectedDoceiraRows();
+ const capaRows=selectedCapaRows();
+ const empty=!rows.length && !doceRows.length && !capaRows.length;
+ const itemRows=rows.map(([id,q])=>{const p=getProduct(id);return `<div class="cart-row"><div>${escapeHTML(p.name)}<small>${q} × ${money(p.price)}</small></div><div style="display:flex;align-items:center;gap:8px"><strong>${money(q*p.price)}</strong><button onclick="removeItem('${id}')" aria-label="Remover ${escapeHTML(p.name)}">✕</button></div></div>`}).join("");
+ const doceHtml=doceRows.map(r=>`<div class="cart-row"><div>${escapeHTML(r.name)}<small>${r.qty} × ${money(r.unit)}</small></div><div style="display:flex;align-items:center;gap:8px"><strong>${money(r.total)}</strong><button onclick="removeDoceira('${r.id}')" aria-label="Remover ${escapeHTML(r.name)}">✕</button></div></div>`).join("");
+ const capaHtml=capaRows.map(r=>`<div class="cart-row"><div>${escapeHTML(r.name)}<small>${r.qty} × ${money(r.unit)}</small></div><div style="display:flex;align-items:center;gap:8px"><strong>${money(r.total)}</strong><button onclick="removeCapa('${r.id}')" aria-label="Remover ${escapeHTML(r.name)}">✕</button></div></div>`).join("");
+ $("cartList").innerHTML=!empty?(itemRows+doceHtml+capaHtml):'<div class="empty">Você ainda não adicionou itens. Escolha um kit, peça, doceira ou capa.</div>';
+ const subtotal=rows.reduce((s,[id,q])=>s+getProduct(id).price*q,0)+doceiraTotal()+capaTotal(),setup=isServiceMode();
+ $("subtotal").textContent=money(subtotal);
+ $("deliveryTotal").textContent=setup?"A combinar":"—";
+ $("setupTotal").textContent=setup?"A combinar":"—";
+ $("grandTotal").textContent=money(subtotal)+(setup?" + taxas":"");
+}
+function removeDoceira(id){delete doceiraQty[id];syncDoceiraUI();renderCart();toast("Doceira removida do pedido.")}
+function removeCapa(id){delete capaQty[id];syncCapaChecks();renderCart();toast("Capa removida do pedido.")}
+function updateAdvance(){
+ const val=$("eventDate").value,box=$("advanceStatus");if(!val){box.className="calendar-note";box.textContent="Selecione a data do evento para verificar a regra de personalização.";return}
+ const today=new Date();today.setHours(0,0,0,0);const event=new Date(val+"T12:00:00"),days=Math.floor((event-today)/86400000);
+ if(days<0){box.className="calendar-note warning";box.textContent="A data informada já passou. Escolha uma data futura.";return}
+ if(days>=20){box.className="calendar-note";box.textContent=`Faltam ${days} dias para o evento. Você pode solicitar a escolha de tema e cores (mínimo de 20 dias), sujeita à confirmação da equipe.`}
+ else{box.className="calendar-note warning";box.textContent=`Faltam ${days} dias para o evento. A antecedência mínima de 20 dias para escolher a decoração personalizada não foi atingida. Entre em contato para verificar as opções disponíveis.`}
+}
+function isServiceMode(){const m=currentMode(); return m==="setup" || m==="complete";}
+function updateMode(){
+ const service=isServiceMode();
+ const mode=currentMode();
+ ["pickupPointWrap"].forEach(id=>$(id).classList.toggle("hidden",service));
+ ["addressWrap","setupTimeWrap"].forEach(id=>$(id).classList.toggle("hidden",!service));
+ $("combinarBox").classList.toggle("hidden",!service);
+ const note=$("serviceNote");
+ if(note) note.textContent = mode==="complete"
+   ? "Na decoração completa, a equipe cuida de toda a montagem e organização conforme o combinado. Valores a combinar."
+   : "Entrega e montagem são combinadas com a equipe conforme endereço e horário.";
+ renderCart();
+}
+function selectedDoceiras(){
+ return selectedDoceiraRows().map(r=>`${r.qty}× ${r.name} (${money(r.unit)} cada) = ${money(r.total)}`);
+}
+function selectedCapas(){
+ return capaItems().filter(p=>cart[p.id]).map(p=>{const q=Number(cart[p.id])||1; return `${q}× ${p.name} (${money(p.price)} cada) = ${money(q*p.price)}`;});
+}
+function orderCode(){return "UP-"+new Date().toISOString().slice(2,10).replaceAll("-","")+"-"+Math.random().toString(36).slice(2,7).toUpperCase()}
+function buildSummary(){
+ const name=$("name").value.trim(),phone=$("whatsapp").value.trim(),date=$("eventDate").value;
+ const mode=currentMode(),theme=$("theme").value.trim(),colors=$("colors").value.trim(),details=$("details").value.trim(),doceiras=selectedDoceiras(),capas=selectedCapas(),doceiraTheme=$("doceiraTheme").value.trim();
+ if(!name){toast("Preencha seu nome.");$("name").focus();return null}
+ if(!phone){toast("Preencha seu WhatsApp.");$("whatsapp").focus();return null}
+ if(!date){toast("Selecione a data da festa.");$("eventDate").focus();return null}
+ if(isServiceMode()&&!$("address").value.trim()){toast("Informe o endereço para entrega/montagem.");$("address").focus();return null}
+ const rows=Object.entries(cart).filter(([id,q])=>q>0&&getProduct(id));const doceRows=selectedDoceiraRows(); const capaRows=selectedCapaRows();
+ if(!rows.length && !doceRows.length && !capaRows.length){toast("Adicione pelo menos um kit, peça, doceira ou capa ao pedido.");return null}
+ const today=new Date();today.setHours(0,0,0,0);const event=new Date(date+"T12:00:00");
+ const days=Math.floor((event-today)/86400000),custom=days>=20;
+ const subtotal=rows.reduce((s,[id,q])=>s+getProduct(id).price*q,0)+doceiraTotal()+capaTotal();
+ const lines=rows.map(([id,q])=>`• ${getProduct(id).name} — ${q} × ${money(getProduct(id).price)} = ${money(q*getProduct(id).price)}`);
+ const doceLines=doceRows.map(r=>`• ${r.name} — ${r.qty} × ${money(r.unit)} = ${money(r.total)}`);
+ const capaLines=capaRows.map(r=>`• ${r.name} — ${r.qty} × ${money(r.unit)} = ${money(r.total)}`);
+ const modeText=mode==="setup"?"Entrega e montagem (valores a combinar)":(mode==="complete"?"Decoração completa (valores a combinar)":"Pegue & Monte");
+ const doceBlock=doceLines.length?"\nDoceiras:\n"+doceLines.join("\n"):"";
+ const capaBlock=capaLines.length?"\nCapas:\n"+capaLines.join("\n"):"";
+ const allLines=[...lines,...doceLines,...capaLines];
+ const text=`Olá! Gostaria de solicitar um orçamento de decoração.\n\nCódigo do pedido: ${orderCode()}\n\nCliente: ${name}\nWhatsApp: ${phone}\nData da festa: ${date}${$("eventTime").value?" às "+$("eventTime").value:""}\nAntecedência: ${days} dias\nPersonalização de tema: ${custom?"Pode ser solicitada (qualquer tema, sujeita à confirmação)":"Atenção: faltam menos de 20 dias — personalização sujeita à confirmação da equipe"}\nTema desejado: ${theme||"A combinar"}\nCores: ${colors||"A combinar"}${doceBlock}${capaBlock}\nObservação sobre tema/peças: ${doceiraTheme||"Não informado"}\nDetalhes: ${details||"Não informado"}\nModalidade: ${modeText}${isServiceMode()?"\nEndereço: "+$("address").value+"\nHorário da montagem: "+($("setupTime").value||"A combinar")+(mode==="complete"?"\nDecoração completa: a combinar":"\nEntrega: a combinar\nMontagem: a combinar"):"\nPonto de retirada: "+((($("pickupPoint")&&$("pickupPoint").value.trim())||pickupPoint||PICKUP_POINT))}\n\nItens:\n${allLines.join("\n")||"• A combinar"}\n\nSubtotal dos itens: ${money(subtotal)}\nTOTAL ESTIMADO: ${money(subtotal)}${isServiceMode()?" + taxas a combinar":""}\n\nSei que este pedido depende da confirmação da disponibilidade e das condições de reserva.`;
+ return {text};
+}
+async function copyText(text){try{await navigator.clipboard.writeText(text);return true}catch{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();return ok}}
+$("whatsappBtn").addEventListener("click",async()=>{const s=buildSummary();if(!s)return;const wa=(BUSINESS_WHATSAPP||"").replace(/\D/g,"");if(wa){window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(s.text),"_blank","noopener,noreferrer")}else{const ok=await copyText(s.text);toast(ok?"Pedido copiado! Configure o WhatsApp no início do JavaScript para enviar automaticamente.":"Não foi possível copiar. Configure o WhatsApp no JavaScript.")}});
+$("copyBtn").addEventListener("click",async()=>{const s=buildSummary();if(!s)return;const ok=await copyText(s.text);toast(ok?"Resumo copiado. Você pode colá-lo no WhatsApp.":"Não foi possível copiar o resumo.")});
+$("eventDate").addEventListener("change",updateAdvance);
+document.querySelectorAll('input[name="mode"]').forEach(el=>el.addEventListener("change",updateMode));
+$("capaOptions").addEventListener("change",e=>{
+ const check=e.target.closest('[data-capa-check]');
+ const qtySel=e.target.closest('[data-capa-qty]');
+ if(check){
+  const id=check.value;
+  if(check.checked){const sel=$("capaOptions").querySelector('[data-capa-qty="'+id+'"]'); capaQty[id]=sel?(Number(sel.value)||1):1;}else{delete capaQty[id];}
+  syncCapaChecks();renderCart();
+ }
+ if(qtySel){
+  const id=qtySel.dataset.capaQty;
+  if(capaQty[id]){capaQty[id]=Number(qtySel.value)||1; syncCapaChecks(); renderCart();}
+ }
+});
+$("doceiraOptions").addEventListener("change",e=>{
+ const check=e.target.closest('[data-doceira-check]');
+ const qtySel=e.target.closest('[data-doceira-qty]');
+ if(check){
+  const id=check.value; const d=DOCEIRAS.find(x=>x.id===id); if(!d) return;
+  if(check.checked){const sel=$("doceiraOptions").querySelector('[data-doceira-qty="'+id+'"]'); doceiraQty[id]=sel?(Number(sel.value)||(d.qtyOptions?d.qtyOptions[0]:1)):(d.fixedQty||1);} else {delete doceiraQty[id];}
+  syncDoceiraUI();renderCart();
+ }
+ if(qtySel){
+  const id=qtySel.dataset.doceiraQty; const d=DOCEIRAS.find(x=>x.id===id); if(!d) return;
+  const v=Number(qtySel.value); if(v){doceiraQty[id]=v; const cb=$("doceiraOptions").querySelector('[data-doceira-check="'+id+'"]'); if(cb) cb.checked=true; syncDoceiraUI(); renderCart();}
+ }
+});
+function applyCatalog(data){
+ if(Array.isArray(data.products)&&data.products.length){
+  products=data.products.map(p=>({...p,price:Number(p.price)||0,stock:Number(p.stock)||1}));
+  kits=products.filter(p=>p.category==="Kits");
+  avulsas=products.filter(p=>p.category!=="Kits");
+ }
+ if(Array.isArray(data.doceiras)&&data.doceiras.length)DOCEIRAS=data.doceiras;
+ const s=data.settings||{};
+ if(s.businessWhatsApp!==undefined)BUSINESS_WHATSAPP=String(s.businessWhatsApp||"");
+ if(s.pickupPoint)PICKUP_POINT=String(s.pickupPoint);
+ $("pickupPoint").value=PICKUP_POINT;
+ renderProducts();renderKits();renderDoceiras();renderCapas();syncDoceiraUI();syncCapaChecks();updateAdvance();updateMode();
+}
+async function init(){
+ applyCatalog({products,doceiras:DOCEIRAS,settings:DEFAULT_SETTINGS});
+ try{const r=await fetch("/api/catalog",{cache:"no-store"});if(r.ok)applyCatalog(await r.json())}catch(e){}
+}
+init();
+</script>
+</body>
+</html>

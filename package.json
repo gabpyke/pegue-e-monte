@@ -1,0 +1,13 @@
+{
+  "name": "upfest-pegue-monte",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site e painel administrativo UP FEST Pegue & Monte",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

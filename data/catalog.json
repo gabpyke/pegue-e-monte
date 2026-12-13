@@ -1,0 +1,379 @@
+{
+  "settings": {
+    "businessWhatsApp": "558882141935",
+    "pickupPoint": "São Felipe, Trici - Casa da Eliakeli"
+  },
+  "doceiras": [
+    {
+      "id": "boleira-slim",
+      "label": "Boleira Slim",
+      "detail": "Comprimento: 26 cm · Altura: 6 cm",
+      "price": 2,
+      "max": 2,
+      "qtyOptions": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "vasos-popi",
+      "label": "Vasos Popi Pequenos",
+      "detail": "Comprimento: 12 cm · Altura: 19 cm",
+      "price": 2,
+      "max": 2,
+      "qtyOptions": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "mini-boleiras-slim",
+      "label": "Mini Boleiras Slim",
+      "detail": "Comprimento: 18 cm · Altura: 6 cm",
+      "price": 2,
+      "max": 2,
+      "qtyOptions": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "bandejas-perola",
+      "label": "Bandejas Pérola",
+      "detail": "Comprimento: 20 cm · Largura: 13 cm · Altura: 2 cm",
+      "price": 2,
+      "max": 2,
+      "qtyOptions": [
+        1,
+        2
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "cortina-luz",
+      "name": "Cortina de luz branco frio (3x3m)",
+      "category": "Peças avulsas",
+      "description": "Cortina de luz para fundo da decoração.",
+      "price": 12,
+      "stock": 1,
+      "emoji": "💡",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/cortina-luz.jpg",
+      "photoVersion": 1796758940909
+    },
+    {
+      "id": "tecido-voil",
+      "name": "1 tecidos voil/voal branco (1x3m)",
+      "category": "Peças avulsas",
+      "description": "Conjunto com 2 tecidos voil/voal brancos.",
+      "price": 9,
+      "stock": 2,
+      "emoji": "🤍",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/tecido-voil.jpg",
+      "photoVersion": 1797200229360
+    },
+    {
+      "id": "mesa-teia-comprida",
+      "name": "Mesa teia comprida",
+      "category": "Peças avulsas",
+      "description": "Mesa teia comprida para a mesa principal.",
+      "price": 30,
+      "stock": 1,
+      "emoji": "🪑",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/mesa-teia-comprida.jpg",
+      "photoVersion": 1796846597857
+    },
+    {
+      "id": "mesa-teia-g",
+      "name": "Mesa teia G",
+      "category": "Peças avulsas",
+      "description": "Mesa teia grande.",
+      "price": 25,
+      "stock": 1,
+      "emoji": "🪑",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/mesa-teia-g.jpg",
+      "photoVersion": 1796846604658
+    },
+    {
+      "id": "mesa-teia-m",
+      "name": "Mesa teia M",
+      "category": "Peças avulsas",
+      "description": "Mesa teia média.",
+      "price": 25,
+      "stock": 1,
+      "emoji": "🪑",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/mesa-teia-m.jpg",
+      "photoVersion": 1796846609456
+    },
+    {
+      "id": "mesa-teia-p",
+      "name": "Mesa teia P",
+      "category": "Peças avulsas",
+      "description": "Mesa teia pequena.",
+      "price": 20,
+      "stock": 1,
+      "emoji": "🪑",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/mesa-teia-p.jpg",
+      "photoVersion": 1796846614085
+    },
+    {
+      "id": "conjunto-mesas-teia",
+      "name": "Kit 4 mesas teia dourado",
+      "category": "Peças avulsas",
+      "description": "1 mesa comprida + 1 G + 1 M + 1 P.",
+      "price": 90,
+      "stock": 1,
+      "emoji": "🪑",
+      "tag": "Conjunto",
+      "photo": "images/pecas/conjunto-mesas-teia.jpg",
+      "photoVersion": 1796846621931
+    },
+    {
+      "id": "arco-retangular",
+      "name": "Arco retangular 2x1",
+      "category": "Peças avulsas",
+      "description": "Arco retangular para fundo da decoração.",
+      "price": 20,
+      "stock": 1,
+      "emoji": "◯",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/arco-retangular.jpg",
+      "photoVersion": 1796779682537
+    },
+    {
+      "id": "arco-romano",
+      "name": "Arco romano 2x1",
+      "category": "Peças avulsas",
+      "description": "Arco romano para fundo da decoração.",
+      "price": 25,
+      "stock": 1,
+      "emoji": "◯",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/arco-romano.jpg",
+      "photoVersion": 1796779764127
+    },
+    {
+      "id": "painel-redondo",
+      "name": "Painel redondo 1,50 x 1,50",
+      "category": "Peças avulsas",
+      "description": "Painel redondo para composição.",
+      "price": 25,
+      "stock": 1,
+      "emoji": "◯",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/painel-redondo.jpg",
+      "photoVersion": 1796779956380
+    },
+    {
+      "id": "cilindro-g",
+      "name": "Cilindro G MDF",
+      "category": "Peças avulsas",
+      "description": "Cilindro grande em MDF.",
+      "price": 30,
+      "stock": 1,
+      "emoji": "▰",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/cilindro-g.jpg",
+      "photoVersion": 1796780173487
+    },
+    {
+      "id": "cilindro-m",
+      "name": "Cilindro M MDF",
+      "category": "Peças avulsas",
+      "description": "Cilindro médio em MDF.",
+      "price": 25,
+      "stock": 1,
+      "emoji": "▰",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/cilindro-m.jpg",
+      "photoVersion": 1796780178506
+    },
+    {
+      "id": "cilindro-p",
+      "name": "Cilindro P MDF",
+      "category": "Peças avulsas",
+      "description": "Cilindro pequeno em MDF.",
+      "price": 20,
+      "stock": 1,
+      "emoji": "▰",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/cilindro-p.jpg",
+      "photoVersion": 1796780183318
+    },
+    {
+      "id": "trio-cilindros-mdf",
+      "name": "Trio de cilindros MDF (G, M e P)",
+      "category": "Peças avulsas",
+      "description": "Conjunto com os 3 cilindros em MDF.",
+      "price": 70,
+      "stock": 1,
+      "emoji": "▰",
+      "tag": "Conjunto",
+      "photo": "images/pecas/trio-cilindros-mdf.jpg",
+      "photoVersion": 1796780095149
+    },
+    {
+      "id": "capa-cilindro",
+      "name": "mesa doceira",
+      "category": "Pe?as avulsas",
+      "description": "",
+      "price": 10,
+      "stock": 2,
+      "emoji": "🎀",
+      "tag": "mesa doceira",
+      "photo": "images/pecas/capa-cilindro.jpg",
+      "photoVersion": 1797038968086,
+      "image": ""
+    },
+    {
+      "id": "tapete",
+      "name": "Tapete felpudo marrom mesclado",
+      "category": "Peças avulsas",
+      "description": "Tapete felpudo marrom mesclado.",
+      "price": 15,
+      "stock": 1,
+      "emoji": "🟤",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/tapete.jpg",
+      "photoVersion": 1796830420833
+    },
+    {
+      "id": "pisca-led-verde",
+      "name": "Pisca-pisca LED verde",
+      "category": "Peças avulsas",
+      "description": "Fio de LED verde para a decoração.",
+      "price": 3,
+      "stock": 1,
+      "emoji": "💚",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/pisca-led-verde.jpg",
+      "photoVersion": 1796830231674
+    },
+    {
+      "id": "pisca-led-branco",
+      "name": "Pisca-pisca LED branco",
+      "category": "Peças avulsas",
+      "description": "Fio de LED branco para a decoração.",
+      "price": 3,
+      "stock": 1,
+      "emoji": "🤍",
+      "tag": "Peça avulsa",
+      "photo": "images/pecas/pisca-led-branco.jpg",
+      "photoVersion": 1796830290949
+    },
+    {
+      "id": "kit-1",
+      "name": "KIT 1 Elegance",
+      "category": "Kits",
+      "description": "Arco retangular + capa\nMesa teia G, M e P\n3 (boleira, mini boleira, vaso ou bandeja)\nTapete \nObs: não incluso balões ",
+      "price": 105,
+      "stock": 1,
+      "emoji": "🌷",
+      "tag": "Kit promocional",
+      "photo": "images/kits/kit-1.jpg",
+      "photoVersion": 1796847093769
+    },
+    {
+      "id": "kit-2",
+      "name": "KIT 2 Premium Fest",
+      "category": "Kits",
+      "description": "Arco romano + capa\nPainel redondo + capa \nTrio de cilindros + capas\n3 (boleira, mini boleira, vaso ou bandeja)\nTapete",
+      "price": 170,
+      "stock": 1,
+      "emoji": "🎀",
+      "tag": "Kit promocional",
+      "photo": "images/kits/kit-2.jpg",
+      "photoVersion": 1796847167063
+    },
+    {
+      "id": "kit-3",
+      "name": "KIT 3 Glow Fest",
+      "category": "Kits",
+      "description": "Painel redondo + capa \nTrio de cilindros + capas\n3 (boleira, mini boleira, vaso ou bandeja)",
+      "price": 125,
+      "stock": 1,
+      "emoji": "✨",
+      "tag": "Kit promocional",
+      "photo": "images/kits/kit-3.jpg",
+      "photoVersion": 1796847259767
+    },
+    {
+      "id": "kit-4",
+      "name": "KIT 4 Mood Fest",
+      "category": "Kits",
+      "description": "Painel redondo + capa\nMesa teia Comprida, G, M e P\n4 (boleira, mini boleira, vaso ou bandeja)\nTapete ",
+      "price": 130,
+      "stock": 1,
+      "emoji": "🌙",
+      "tag": "Kit promocional",
+      "photo": "images/kits/kit-4.jpg",
+      "photoVersion": 1796847374623
+    },
+    {
+      "id": "kit-5",
+      "name": "KIT 5 Start Fest",
+      "category": "Kits",
+      "description": "Arco romano + capa\nMesa teia G, M e P\n3 (boleira, mini boleira, vaso ou bandeja)\nTapete \nObs: não incluso balões ",
+      "price": 110,
+      "stock": 1,
+      "emoji": "🎉",
+      "tag": "Kit promocional",
+      "photo": "images/kits/kit-5.jpg",
+      "photoVersion": 1796847468384
+    },
+    {
+      "id": "kit-6",
+      "name": "KIT 6 Glamour",
+      "category": "Kits",
+      "description": "Arco romano + capa\nTrio de cilindros + capas\n3 (boleira, mini boleira, vaso ou bandeja)\nObs: não incluso balões",
+      "price": 125,
+      "stock": 1,
+      "emoji": "💎",
+      "tag": "Kit promocional",
+      "photo": "images/kits/kit-6.jpg",
+      "photoVersion": 1796847531026
+    },
+    {
+      "id": "kit-7",
+      "name": "KIT 7 Imperial",
+      "category": "Kits",
+      "description": "Arco romano + capa\nMesa teia G, M e P\nCilindro G + capa\n4 (boleira, mini boleira, vaso ou bandeja)\nTapete",
+      "price": 150,
+      "stock": 1,
+      "emoji": "👑",
+      "tag": "Arco romano + capa Mesa teia G, M e P Cilindro G + capa 4 (boleira, mini boleira, vaso ou bandeja) Tapete",
+      "photo": "images/kits/kit-7.jpg",
+      "photoVersion": 1796847571523
+    },
+    {
+      "id": "kit-8",
+      "name": "KIT 8 Encanto",
+      "category": "Kits",
+      "description": "2 Tecido voil voal branco \nCortina de luz branco \nMesa teia Comprida, G, M e P\n4 (boleira, mini boleira, vaso ou bandeja)\nTapete \nObs: não incluso balões",
+      "price": 125,
+      "stock": 1,
+      "emoji": "🌟",
+      "tag": "Kit promocional",
+      "photo": "images/kits/kit-8.jpg",
+      "photoVersion": 1796847601858
+    },
+    {
+      "id": "mesas-decorativas",
+      "name": "buchinho",
+      "category": "Peças avulsas",
+      "description": "",
+      "price": 4,
+      "stock": 2,
+      "emoji": "🪑",
+      "tag": "buchinho 13 cm",
+      "photo": "images/pecas/mesas-decorativas.jpg",
+      "photoVersion": 1797039355591
+    }
+  ]
+}
