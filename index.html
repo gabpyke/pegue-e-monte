@@ -68,7 +68,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <section class="section soft" id="escolhas"><div class="container"><div class="section-head"><div class="eyebrow">Complete sua decoração</div><h2>Doceiras e capas</h2><p>Escolha as peças de apoio e as capas. Os valores entram no orçamento.</p></div>
 <div class="panel"><div class="field-grid">
 <div class="field"><label>Doceiras (R$ 2,00 cada)</label><div id="doceiraOptions" class="doceira-list"></div><span class="hint">Marque a opção e escolha a quantidade (1 ou 2) onde disponível.</span></div>
-<div class="field"><label>Capas (R$ 10,00 cada)</label><div id="capaOptions" class="doceira-list"></div><span class="hint">Escolha de 1 a 3 capas para cilindro. Demais capas: marque para incluir.</span></div>
+<div class="field"><label>Capas (opcional)</label><div id="capaOptions" class="doceira-list"></div><span class="hint">Marque as capas desejadas. Se houver quantidade, selecione ao lado.</span></div>
 </div></div></div></section>
 
 <section class="section" id="montar"><div class="container"><div class="section-head"><div class="eyebrow">Seu evento começa aqui</div><h2>Monte seu orçamento</h2><p>Informe os detalhes da festa, escolha o atendimento e envie seu pedido.</p></div>
@@ -221,23 +221,25 @@ function selectedDoceiraRows(){
  return DOCEIRAS.filter(d=>doceiraQty[d.id]).map(d=>{const qty=Number(doceiraQty[d.id])||1; const unit=doceiraUnitPrice(d); return {id:d.id,name:d.label,qty,unit,total:qty*unit,detail:d.detail};});
 }
 function doceiraTotal(){return selectedDoceiraRows().reduce((s,r)=>s+r.total,0)}
-const CAPA_OPTIONS=[
- {id:"capa-cilindro",name:"Capa para cilindro (cada)",price:10,max:3},
- {id:"capa-arco-romano",name:"Capa para arco romano",price:10,max:1},
- {id:"capa-painel-redondo",name:"Capa para painel redondo",price:10,max:1},
- {id:"capa-arco-retangular",name:"Capa para arco retangular",price:10,max:1}
+const DEFAULT_CAPAS=[
+ {id:"capa-cilindro",name:"Capa para cilindro (cada)",price:10,max:3,emoji:"??"},
+ {id:"capa-arco-romano",name:"Capa para arco romano",price:10,max:1,emoji:"??"},
+ {id:"capa-painel-redondo",name:"Capa para painel redondo",price:10,max:1,emoji:"??"},
+ {id:"capa-arco-retangular",name:"Capa para arco retangular",price:10,max:1,emoji:"??"}
 ];
+let CAPA_OPTIONS=DEFAULT_CAPAS;
 let capaQty={};
 function capaItems(){return CAPA_OPTIONS.slice();}
 function renderCapas(){
  const items=capaItems();
  $("capaOptions").innerHTML=items.map(p=>{
   const checked=!!capaQty[p.id];
-  const qty=Number(capaQty[p.id])||1;
-  const qtySel=(p.id==="capa-cilindro")
-    ? `<select data-capa-qty="${p.id}" style="margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;font-size:.8rem">${[1,2,3].map(n=>`<option value="${n}" ${qty===n?'selected':''}>${n} capa${n>1?'s':''}</option>`).join('')}</select>`
+  const max=Math.max(1, Number(p.max)||1);
+  const qty=Math.min(max, Number(capaQty[p.id])||1);
+  const qtySel=(max>1)
+    ? `<select data-capa-qty="${p.id}" style="margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;font-size:.8rem">${Array.from({length:max},(_,i)=>i+1).map(n=>`<option value="${n}" ${qty===n?'selected':''}>${n} unidade${n>1?'s':''}</option>`).join('')}</select>`
     : ``;
-  return `<label class="doceira-option"><input type="checkbox" value="${p.id}" data-capa-check="${p.id}"${checked?' checked':''}><span><strong>${escapeHTML(p.name)}</strong><small>${money(p.price)} cada</small>${qtySel}</span></label>`;
+  return `<label class="doceira-option"><input type="checkbox" value="${p.id}" data-capa-check="${p.id}"${checked?' checked':''}><span><strong>${escapeHTML(p.name)}</strong><small>${money(Number(p.price)||0)} cada</small>${qtySel}</span></label>`;
  }).join('');
 }
 function syncCapaChecks(){
@@ -353,6 +355,7 @@ function applyCatalog(data){
   avulsas=products.filter(p=>p.category!=="Kits");
  }
  if(Array.isArray(data.doceiras)&&data.doceiras.length)DOCEIRAS=data.doceiras;
+ if(Array.isArray(data.capas)&&data.capas.length)CAPA_OPTIONS=data.capas.map(c=>({id:String(c.id||''),name:String(c.name||c.label||'Capa'),price:Number(c.price)||0,max:Math.max(1,Number(c.max)||1),emoji:c.emoji||'??'})).filter(c=>c.id);
  const s=data.settings||{};
  if(s.businessWhatsApp!==undefined)BUSINESS_WHATSAPP=String(s.businessWhatsApp||"");
  if(s.pickupPoint)PICKUP_POINT=String(s.pickupPoint);
@@ -360,7 +363,7 @@ function applyCatalog(data){
  renderProducts();renderKits();renderDoceiras();renderCapas();syncDoceiraUI();syncCapaChecks();updateAdvance();updateMode();
 }
 async function init(){
- applyCatalog({products,doceiras:DOCEIRAS,settings:DEFAULT_SETTINGS});
+ applyCatalog({products,doceiras:DOCEIRAS,capas:CAPA_OPTIONS,settings:DEFAULT_SETTINGS});
  try{const r=await fetch("/api/catalog",{cache:"no-store"});if(r.ok)applyCatalog(await r.json())}catch(e){}
 }
 init();

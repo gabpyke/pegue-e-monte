@@ -192,6 +192,32 @@ function handle(req, res) {
           price: Math.max(0, Number(p.price) || 0),
           stock: Math.max(1, Number(p.stock) || 1)
         }));
+        if (Array.isArray(catalog.doceiras)) {
+          catalog.doceiras = catalog.doceiras.map((d, i) => {
+            const max = Math.max(1, Number(d.max) || 1);
+            const out = {
+              ...d,
+              id: safeId(d.id) || `doceira-${i + 1}`,
+              label: String(d.label || d.name || 'Doceira'),
+              detail: String(d.detail || ''),
+              price: Math.max(0, Number(d.price) || 0),
+              max
+            };
+            if (max > 1) out.qtyOptions = Array.isArray(d.qtyOptions) && d.qtyOptions.length ? d.qtyOptions.map(Number).filter(n => n >= 1 && n <= max) : Array.from({ length: max }, (_, k) => k + 1);
+            else { out.fixedQty = 1; delete out.qtyOptions; }
+            return out;
+          });
+        }
+        if (Array.isArray(catalog.capas)) {
+          catalog.capas = catalog.capas.map((c, i) => ({
+            ...c,
+            id: safeId(c.id) || `capa-${i + 1}`,
+            name: String(c.name || c.label || 'Capa'),
+            price: Math.max(0, Number(c.price) || 0),
+            max: Math.max(1, Number(c.max) || 1),
+            emoji: String(c.emoji || '??')
+          }));
+        }
         writeCatalog(catalog);
         sendJSON(res, 200, { ok: true, catalog });
       }).catch(err => sendJSON(res, 400, { error: err.message || 'Falha ao salvar.' }));

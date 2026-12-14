@@ -56,6 +56,11 @@ main{padding:26px 0 110px}.intro h1{margin:0 0 4px;font-size:clamp(1.4rem,3vw,2r
 
     <div class="section-head"><h2>Peças avulsas</h2><div><span id="partsCount"></span> <button class="btn light" type="button" data-add="Peças avulsas">+ Adicionar peça</button></div></div>
     <div class="items" id="partsList"></div>
+    <div class="section-head"><h2>Doceiras (opcionais)</h2><div><span id="doceirasCount"></span> <button class="btn light" type="button" id="addDoceiraBtn">+ Adicionar doceira</button></div></div>
+    <div class="items" id="doceirasList"></div>
+
+    <div class="section-head"><h2>Capas (opcionais)</h2><div><span id="capasCount"></span> <button class="btn light" type="button" id="addCapaBtn">+ Adicionar capa</button></div></div>
+    <div class="items" id="capasList"></div>
   </main>
 
   <div class="savebar"><div class="container savebar-inner"><small>As alterações ficam em <code>data/catalog.json</code>.</small><button class="btn" id="saveBtn" type="button">Salvar alterações</button></div></div>
@@ -124,19 +129,54 @@ function renderSettings() {
   $('#settingPickup').value = s.pickupPoint || '';
 }
 
+function doceiraCard(d) {
+  return `<article class="item" data-doceira-id="${esc(d.id)}">
+    <div class="thumb"><span class="noimg">???</span></div>
+    <div class="fields">
+      <label class="field">Nome<input data-dfield="label" value="${esc(d.label || '')}"></label>
+      <div class="row">
+        <label class="field">Pre?o (R$)<input data-dfield="price" type="number" min="0" step="0.01" value="${Number(d.price) || 0}"></label>
+        <label class="field">Qtd. m?xima<select data-dfield="max"><option value="1"${Number(d.max||1)===1?' selected':''}>1</option><option value="2"${Number(d.max||1)===2?' selected':''}>1 ou 2</option><option value="3"${Number(d.max||1)===3?' selected':''}>1 a 3</option></select></label>
+      </div>
+      <label class="field">Detalhe / medida<input data-dfield="detail" value="${esc(d.detail || '')}"></label>
+      <div class="item-actions"><span class="id">${esc(d.id)}</span><button type="button" data-remove-doceira="${esc(d.id)}">Remover</button></div>
+    </div>
+  </article>`;
+}
+function capaCard(c) {
+  return `<article class="item" data-capa-id="${esc(c.id)}">
+    <div class="thumb"><span class="noimg">??</span></div>
+    <div class="fields">
+      <label class="field">Nome<input data-cfield="name" value="${esc(c.name || c.label || '')}"></label>
+      <div class="row">
+        <label class="field">Pre?o (R$)<input data-cfield="price" type="number" min="0" step="0.01" value="${Number(c.price) || 0}"></label>
+        <label class="field">Qtd. m?xima<select data-cfield="max"><option value="1"${Number(c.max||1)===1?' selected':''}>1</option><option value="2"${Number(c.max||1)===2?' selected':''}>1 ou 2</option><option value="3"${Number(c.max||1)===3?' selected':''}>1 a 3</option></select></label>
+      </div>
+      <div class="item-actions"><span class="id">${esc(c.id)}</span><button type="button" data-remove-capa="${esc(c.id)}">Remover</button></div>
+    </div>
+  </article>`;
+}
 function renderProducts() {
   const kits = catalog.products.filter(p => p.category === 'Kits');
   const parts = catalog.products.filter(p => p.category !== 'Kits');
+  const doceiras = Array.isArray(catalog.doceiras) ? catalog.doceiras : [];
+  const capas = Array.isArray(catalog.capas) ? catalog.capas : [];
   $('#kitsList').innerHTML = kits.map(p => productCard(p, 'kit')).join('');
   $('#partsList').innerHTML = parts.map(p => productCard(p, 'peca')).join('');
+  $('#doceirasList').innerHTML = doceiras.map(doceiraCard).join('');
+  $('#capasList').innerHTML = capas.map(capaCard).join('');
   $('#kitsCount').textContent = `${kits.length} itens`;
   $('#partsCount').textContent = `${parts.length} itens`;
+  const dc=$('#doceirasCount'); if(dc) dc.textContent = `${doceiras.length} itens`;
+  const cc=$('#capasCount'); if(cc) cc.textContent = `${capas.length} itens`;
 }
 
 async function load() {
   catalog = await api('/api/catalog');
   catalog.settings = catalog.settings || {};
   catalog.products = Array.isArray(catalog.products) ? catalog.products : [];
+  catalog.doceiras = Array.isArray(catalog.doceiras) ? catalog.doceiras : [];
+  catalog.capas = Array.isArray(catalog.capas) ? catalog.capas : [];
   renderSettings();
   renderProducts();
   showPanel();
@@ -179,28 +219,63 @@ $('#logoutBtn').addEventListener('click', () => {
 });
 
 $('#panel').addEventListener('input', (event) => {
-  const card = event.target.closest('.item');
+  const card = event.target.closest('.item[data-id]');
   if (card && event.target.dataset.field) {
     const product = catalog.products.find(p => p.id === card.dataset.id);
     if (!product) return;
     const field = event.target.dataset.field;
     product[field] = field === 'price' || field === 'stock' ? Number(event.target.value) : event.target.value;
   }
+  const dcard = event.target.closest('[data-doceira-id]');
+  if (dcard && event.target.dataset.dfield) {
+    const d = (catalog.doceiras || []).find(x => x.id === dcard.dataset.doceiraId);
+    if (d) {
+      const f = event.target.dataset.dfield;
+      if (f === 'max') { d.max = Math.max(1, Number(event.target.value) || 1); if (d.max > 1) { d.qtyOptions = Array.from({length:d.max}, (_,k)=>k+1); delete d.fixedQty; } else { d.fixedQty = 1; delete d.qtyOptions; } }
+      else if (f === 'price') d.price = Number(event.target.value);
+      else d[f] = event.target.value;
+    }
+  }
+  const ccard = event.target.closest('[data-capa-id]');
+  if (ccard && event.target.dataset.cfield) {
+    const c = (catalog.capas || []).find(x => x.id === ccard.dataset.capaId);
+    if (c) {
+      const f = event.target.dataset.cfield;
+      if (f === 'max') c.max = Math.max(1, Number(event.target.value) || 1);
+      else if (f === 'price') c.price = Number(event.target.value);
+      else c[f] = event.target.value;
+    }
+  }
   if (event.target.dataset.setting) {
     catalog.settings[event.target.dataset.setting] = event.target.value;
   }
 });
+$('#panel').addEventListener('change', (event) => { if (event.target.matches('[data-dfield="max"],[data-cfield="max"]')) event.target.dispatchEvent(new Event('input',{bubbles:true})); });
 
 $('#panel').addEventListener('click', (event) => {
   const add = event.target.dataset.add;
   if (add) return addProduct(add);
+  if (event.target.closest('#addDoceiraBtn')) {
+    catalog.doceiras = Array.isArray(catalog.doceiras) ? catalog.doceiras : [];
+    catalog.doceiras.push({ id: `doceira-${Date.now().toString(36)}`, label: 'Nova doceira', detail: '', price: 2, max: 1, fixedQty: 1 });
+    renderProducts(); return toast('Doceira adicionada. Preencha e salve.');
+  }
+  if (event.target.closest('#addCapaBtn')) {
+    catalog.capas = Array.isArray(catalog.capas) ? catalog.capas : [];
+    catalog.capas.push({ id: `capa-${Date.now().toString(36)}`, name: 'Nova capa', price: 10, max: 1, emoji: '??' });
+    renderProducts(); return toast('Capa adicionada. Preencha e salve.');
+  }
   const removeId = event.target.dataset.remove;
   if (removeId) {
-    if (!confirm('Remover este item do catálogo?')) return;
+    if (!confirm('Remover este item do cat?logo?')) return;
     catalog.products = catalog.products.filter(p => p.id !== removeId);
     renderProducts();
-    toast('Item removido. Clique em salvar para confirmar.');
+    return toast('Item removido. Clique em salvar para confirmar.');
   }
+  const removeDoceira = event.target.dataset.removeDoceira;
+  if (removeDoceira) { if (!confirm('Remover esta doceira?')) return; catalog.doceiras=(catalog.doceiras||[]).filter(d=>d.id!==removeDoceira); renderProducts(); return toast('Doceira removida. Clique em salvar para confirmar.'); }
+  const removeCapa = event.target.dataset.removeCapa;
+  if (removeCapa) { if (!confirm('Remover esta capa?')) return; catalog.capas=(catalog.capas||[]).filter(c=>c.id!==removeCapa); renderProducts(); return toast('Capa removida. Clique em salvar para confirmar.'); }
 });
 
 $('#panel').addEventListener('change', async (event) => {
